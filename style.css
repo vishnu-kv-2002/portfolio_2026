@@ -27,10 +27,123 @@ html[data-theme="light"] {
   --text: #171923;
   --muted: #626675;
   --line: rgba(20, 22, 32, 0.13);
-  --accent: #c9b5e0;
-  --accent-2: #c9b5e0;
+  --accent: #830000;
+  --accent-2: #830000;
   --shadow: 0 24px 70px rgba(30, 30, 40, 0.09);
   --nav-bg: rgba(243, 242, 238, 0.88);
+}
+
+/* =====================================
+   GLOBAL VIDEO BACKGROUND
+===================================== */
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  color: var(--text);
+  font-family: "Manrope", sans-serif;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* Both background videos */
+.background-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: -2;
+}
+
+/* Dark theme video visible by default */
+.dark-video {
+  display: block;
+}
+
+.light-video {
+  display: none;
+}
+
+/* Dark theme overlay */
+.background-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: rgba(10, 12, 22, 0.72);
+}
+
+/* =====================================
+   LIGHT THEME
+===================================== */
+
+html[data-theme="light"] .dark-video,
+html[data-theme="light"] .section-video {
+  display: none !important;
+}
+
+html[data-theme="light"] .light-video {
+  display: block;
+}
+
+html[data-theme="light"] .background-overlay {
+  background: rgba(243, 242, 238, 0.78);
+}
+
+/* =====================================
+   TRANSPARENT PAGE SECTIONS
+===================================== */
+
+.hero,
+.section,
+.skills-section,
+.contact-section {
+  position: relative;
+  background: transparent !important;
+}
+
+/* Keep content above section backgrounds */
+.hero .container,
+.section .container,
+.skills-section .container,
+.contact-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* =====================================
+   NAVBAR
+===================================== */
+
+.site-header {
+  background: rgba(16, 18, 27, 0.35) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html[data-theme="light"] .site-header {
+  background: rgba(243, 242, 238, 0.45) !important;
+}
+
+/* =====================================
+   LIGHT THEME TRANSPARENT CARDS
+===================================== */
+
+html[data-theme="light"] .education-panel,
+html[data-theme="light"] .skill-card,
+html[data-theme="light"] .project-card {
+  background: rgba(17, 16, 16, 0.35) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 /* =====================================
@@ -1407,4 +1520,48 @@ footer {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* =====================================
+   SKILLS & CONTACT VIDEO BACKGROUNDS
+===================================== */
+
+.skills-section,
+.contact-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: transparent !important;
+}
+
+/* Section background videos */
+.section-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Dark overlay */
+.section-video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(10, 12, 22, 0.72);
+  pointer-events: none;
+}
+
+/* Keep section content above video */
+.skills-section > .container,
+.contact-section > .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Light theme overlay */
+html[data-theme="light"] .section-video-overlay {
+  background: rgba(243, 242, 238, 0.78);
 }
